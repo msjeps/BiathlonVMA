@@ -1,6 +1,7 @@
 /* Service worker simple: met en cache l'app pour usage hors-ligne.
    Fonctionne seulement si l'app est servie via http(s) / localhost (pas via file://). */
-const CACHE = 'biathlon-vma-cache-v11';
+const CACHE_PREFIX = 'biathlon-vma-cache-';
+const CACHE = CACHE_PREFIX + 'v12';
 const ASSETS = [
   './',
   './index.html',
@@ -19,7 +20,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.map((k) => (k === CACHE ? null : caches.delete(k))))
+      Promise.all(keys.map((k) => (k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE ? caches.delete(k) : null)))
     ).then(() => self.clients.claim())
   );
 });
