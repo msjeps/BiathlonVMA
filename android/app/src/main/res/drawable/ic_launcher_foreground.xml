@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- L'illustration est déjà dans le calque de fond (ic_launcher_background), qui occupe
+     toute la zone 108x108dp sans marge : ce calque de premier plan doit rester invisible.
+     Un <vector> sans aucun <path> compile avec aapt2 mais a fait planter la résolution de
+     l'icône sur une vraie tablette (Lenovo TB-X606F, Android 10) : le lanceur affichait
+     l'icône Android générique de repli. Un path transparent évite ce cas limite tout en
+     gardant le rendu identique (rien de visible). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0,0h108v108h-108z"
+        android:fillColor="#00000000" />
+</vector>
